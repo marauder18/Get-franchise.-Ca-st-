@@ -62,23 +62,23 @@ const PLANS = {
   basic: {
     name: "Basic",
     price: "$0",
-    cadence: "Free forever",
-    summary: "A clear place to start your franchise search.",
-    features: ["Browse the beta directory", "1 franchise research request", "Compare up to 2 franchises at a time"],
+    cadence: "Free",
+    summary: "A clear, source-aware starting point for your franchise search.",
+    features: ["Browse the curated beta directory", "Build a shortlist in your browser", "Compare up to 2 franchises at a time"],
   },
   advanced: {
-    name: "Advanced",
-    price: "$5",
-    cadence: "per month",
-    summary: "For buyers narrowing down a serious shortlist.",
-    features: ["5 franchise research requests", "Deep analysis views and saved comparisons", "Connection Desk beta access", "No raw source-file access"],
+    name: "Founding Screening",
+    price: "$99",
+    cadence: "one-time",
+    summary: "For buyers who want a human-reviewed starting brief on one serious contender.",
+    features: ["One research screening brief", "Source and confirmation-gap summary", "Manual delivery after fit review", "No investment recommendation or earnings promise"],
   },
   premium: {
-    name: "Premium",
-    price: "$15",
-    cadence: "per month",
-    summary: "Reserved for the account-backed research workflow.",
-    features: ["10 franchise research requests", "Bulk comparisons and CSV exports are preview-only", "Everything in Advanced once accounts are live"],
+    name: "Diligence Pack",
+    price: "$299",
+    cadence: "one-time",
+    summary: "For buyers comparing a shortlist before direct franchisor conversations.",
+    features: ["Three-brand comparison brief", "Source, gap, and question framework", "Manual delivery after fit review", "No investment recommendation or earnings promise"],
   },
 };
 const TIER_LIMITS = { basic: 5, advanced: 10, premium: Infinity };
@@ -577,25 +577,26 @@ function renderHome(scrollTarget = "") {
       <div class="home-hero-inner">
         <div class="home-hero-copy">
           <p class="pill-label">Franchise research, made personal</p>
-          <h1>Find the franchise that fits <em>your</em> life.</h1>
-          <p class="home-lead">Buying a franchise is a big decision. GetFranchise turns an overwhelming search into a clear path—so you can understand your options, compare the facts, and focus on opportunities that make sense for you.</p>
+          <h1>Find the franchise that fits <em>your</em> capital and life.</h1>
+          <p class="home-lead">GetFranchise turns a crowded franchise search into a disciplined starting point: compare source-backed facts, surface the gaps, and focus your diligence on opportunities that fit your criteria.</p>
           <div class="hero-actions home-hero-actions">
             <a class="primary-button home-primary-button" href="#/match">Find my franchise match</a>
             <a class="secondary-button home-secondary-button" href="#/directory">Browse franchises first</a>
           </div>
-          <p class="home-reassurance"><span aria-hidden="true">✓</span> No franchise knowledge needed. Start with a few simple questions.</p>
+          <p class="home-reassurance"><span aria-hidden="true">✓</span> Built for a clearer decision process—not a promise of investment returns.</p>
           <a class="home-score-link" href="#/score-explainer">How scores and evidence work</a>
         </div>
         <aside class="fit-preview" aria-label="Example franchise fit preview">
           <div class="fit-preview-top"><span>YOUR FIRST RESULTS</span><strong>Example preview</strong></div>
           <div class="fit-profile">
             <div class="fit-avatar" aria-hidden="true">✦</div>
-            <div><strong>A ranked starting point</strong><p>Your answers shape the order. It is not an investment recommendation.</p></div>
+            <div><strong>A diligence-led starting point</strong><p>Your criteria shape the order; evidence and open questions stay visible.</p></div>
           </div>
-          <div class="fit-meter"><div><span>#1 Stronger fit</span><b>82/100 match</b></div><i><span></span></i></div>
-          <div class="fit-meter"><div><span>#2 Compare next</span><b>76/100 match</b></div><i><span></span></i></div>
-          <div class="fit-meter"><div><span>Every result</span><b>Shows evidence and gaps</b></div><i><span></span></i></div>
+          <div class="fit-meter"><div><span>Capital and lifestyle fit</span><b>Criteria-led ranking</b></div><i><span></span></i></div>
+          <div class="fit-meter"><div><span>Evidence trail</span><b>Sources remain inspectable</b></div><i><span></span></i></div>
+          <div class="fit-meter"><div><span>Decision gaps</span><b>What to verify next</b></div><i><span></span></i></div>
           <a href="#/match" class="fit-preview-cta">Build my real shortlist <span aria-hidden="true">→</span></a>
+          <p class="fit-preview-disclosure">No earnings claims or recommendations. Confirm disclosure, terms, territory, and unit economics directly.</p>
         </aside>
       </div>
     </section>
@@ -610,11 +611,10 @@ function renderHome(scrollTarget = "") {
     <section id="my-story" class="founder-story" aria-labelledby="my-story-title">
       <div class="founder-story-label"><span>Our Story</span><strong>My Story</strong></div>
       <div class="founder-story-copy">
-        <h2 id="my-story-title">The thought of GetFranchise came from my father.</h2>
-        <p>He wanted me and my brother to start a business. But my brother did not want to do it. So I wanted to do it.</p>
-        <p>If I am honest, my intent is to dominate the franchising market and make some bank.</p>
-        <p>I am a high school freshman, mostly using free tools.</p>
-        <p>I am writing a book, I like video editing, finance, and I am learning branding.</p>
+        <h2 id="my-story-title">GetFranchise began with a family conversation about ownership.</h2>
+        <p>My father encouraged my brother and me to look seriously at starting a business. As I began researching franchises, I found a process full of marketing claims, disconnected sources, and important questions that were too easy to miss.</p>
+        <p>I am building GetFranchise to make that first stage more transparent: help future owners identify fit, inspect the available evidence, and see what still needs direct confirmation.</p>
+        <p>I am a student learning product, finance, and branding in public. The standard is simple: make the research more useful, show the limits clearly, and earn trust one well-documented profile at a time.</p>
       </div>
     </section>
 
@@ -634,9 +634,9 @@ function renderHome(scrollTarget = "") {
         </article>
         <article class="roadmap-stage is-active">
           <div class="stage-head"><span class="stage-index">02</span><span class="stage-state">Now loading</span></div>
-          <h3>Reach 500 franchises &amp; 100 subscribers</h3>
-          <p>Expand the verified directory while turning early interest into a useful subscription experience.</p>
-          <div class="stage-progress"><span>Validated franchise research</span><strong>31 / 500</strong><div class="loading-track is-loading" role="progressbar" aria-label="Validated franchise research progress" aria-valuemin="0" aria-valuemax="500" aria-valuenow="31"><i style="--progress: 6.2%"></i></div><small>Subscription goal: 100 active members · billing is not live yet.</small></div>
+          <h3>Build the research foundation</h3>
+          <p>Expand the reviewed directory while making capital requirements, evidence quality, and unresolved diligence more legible for prospective owners.</p>
+          <div class="stage-progress"><span>Validated franchise research</span><strong>45 / 500</strong><div class="loading-track is-loading" role="progressbar" aria-label="Validated franchise research progress" aria-valuemin="0" aria-valuemax="500" aria-valuenow="45"><i style="--progress: 9%"></i></div><small>Founding-service goal: validate demand through a small number of manually delivered research briefs.</small></div>
         </article>
         <article class="roadmap-stage is-queued">
           <div class="stage-head"><span class="stage-index">03</span><span class="stage-state">Queued</span></div>
@@ -678,11 +678,11 @@ function renderHome(scrollTarget = "") {
     </section>
 
     <section id="how-it-works" class="home-section home-steps-section">
-      <div class="steps-copy"><p class="eyebrow">How GetFranchise works</p><h2>From “I have no idea where to start” to a shortlist you can act on.</h2><p>Our tools are designed for first-time franchise buyers. You stay in control; we give you a smarter framework for doing the homework.</p><figure class="story-photo story-photo-shortlist"><img src="assets/images/pexels-business-team-thinking-office.jpg" alt="Business team thinking together over documents at an office table" /></figure><a class="primary-button" href="#/match">Build my fit profile</a></div>
+      <div class="steps-copy"><p class="eyebrow">How GetFranchise works</p><h2>From “I have no idea where to start” to a diligence-ready shortlist.</h2><p>Our tools give first-time franchise buyers a more structured way to define fit, inspect evidence, and prepare for the questions that matter before capital is committed.</p><figure class="story-photo story-photo-shortlist"><img src="assets/images/pexels-business-team-thinking-office.jpg" alt="Business team thinking together over documents at an office table" /></figure><a class="primary-button" href="#/match">Build my fit profile</a></div>
       <ol class="steps-list">
         <li><span>1</span><div><h3>Tell us what matters</h3><p>Share your investment range, the kind of work you want to do, and what you want your future to look like.</p></div></li>
-        <li><span>2</span><div><h3>Explore suitable opportunities</h3><p>Get a focused starting point, then browse franchise profiles with the details that matter to a buyer.</p></div></li>
-        <li><span>3</span><div><h3>Research and compare</h3><p>Keep your shortlist organized, compare key facts, and use source links to take the next conversation further.</p></div></li>
+        <li><span>2</span><div><h3>Screen opportunities with context</h3><p>Review investment requirements, operating fit, evidence quality, and the information that is still unavailable.</p></div></li>
+        <li><span>3</span><div><h3>Prepare your diligence</h3><p>Keep a shortlist organized, compare key facts, inspect sources, and bring better questions to the franchisor.</p></div></li>
       </ol>
     </section>
 
@@ -696,8 +696,8 @@ function renderHome(scrollTarget = "") {
     </section>
 
     <section class="home-section trust-section">
-      <div><p class="eyebrow">Our goal</p><h2>Help every visitor leave with a better next step.</h2><p>Whether you are ready to invest or only beginning to explore, GetFranchise exists to help you identify opportunities worth a closer look—and the questions worth asking before you commit.</p></div>
-      <div class="trust-points"><p><span>✓</span><strong>Transparent about what we know</strong><small>Sources, verification, and gaps are clearly labeled.</small></p><p><span>✓</span><strong>Focused on the buyer’s fit</strong><small>Not simply the biggest or most advertised brand.</small></p><p><span>✓</span><strong>Built for Canadian research</strong><small>Profiles and next steps designed around Canadian buyers.</small></p></div>
+      <div><p class="eyebrow">Investor discipline</p><h2>Help every visitor leave with a better next step.</h2><p>Whether you are ready to invest or only beginning to explore, GetFranchise helps you separate a promising lead from a decision-ready opportunity—and makes the next diligence question explicit.</p></div>
+      <div class="trust-points"><p><span>✓</span><strong>Evidence before enthusiasm</strong><small>Sources, verification boundaries, and gaps stay visible.</small></p><p><span>✓</span><strong>Fit before ranking</strong><small>Profiles are organized around the buyer’s criteria, not advertising spend.</small></p><p><span>✓</span><strong>Canadian diligence context</strong><small>Profiles flag the terms, disclosure, and local-market questions to confirm.</small></p></div>
     </section>
 
     <section class="home-final-cta">
@@ -715,7 +715,7 @@ function renderPricing() {
       <div>
         <p class="pill-label">Straightforward access</p>
         <h1>Choose the research depth that fits your decision.</h1>
-        <p>Start free, then move up only when your shortlist needs more evidence, comparison power, or source-file access.</p>
+        <p>Browse the curated beta directory for free, then request a one-time research service when you need a more structured review.</p>
       </div>
       <aside class="pricing-trust-card">
         <span class="pricing-trust-icon" aria-hidden="true">✓</span>
@@ -724,8 +724,8 @@ function renderPricing() {
     </section>
     <section class="pricing-layout">
       <div class="pricing-heading">
-        <div><p class="eyebrow">Plans</p><h2>Built around how you research.</h2></div>
-        <p>Beta access is manually assigned to this browser profile. Requests are counted in this browser until account-backed billing is live.</p>
+        <div><p class="eyebrow">Founding offers</p><h2>Built around your next diligence decision.</h2></div>
+        <p>Paid services are reviewed manually before acceptance. A request is not a purchase, and no payment is collected on this site.</p>
       </div>
       <div class="pricing-grid">
         ${Object.entries(PLANS).map(([key, plan]) => `
@@ -736,7 +736,7 @@ function renderPricing() {
             <p class="price-summary">${escapeHtml(plan.summary)}</p>
             <ul class="plan-features">${plan.features.map((feature) => `<li><span aria-hidden="true">✓</span>${escapeHtml(feature)}</li>`).join("")}</ul>
             <div class="plan-card-actions">
-              <span class="${state.plan === key ? "badge good" : "badge"}">${state.plan === key ? "BETA — manually assigned" : "Preview access"}</span>
+              <span class="${state.plan === key ? "badge good" : "badge"}">${key === "basic" ? "Available now" : "Manual review"}</span>
               ${key === "basic" ? '<a class="secondary-button" href="#/match">Start the questionnaire</a>' : `<a class="secondary-button" href="mailto:${BUYER_EMAIL}?subject=${encodeURIComponent(`GetFranchise ${plan.name} access`)}">Request ${escapeHtml(plan.name)} access</a>`}
             </div>
           </article>
@@ -1056,17 +1056,17 @@ function renderConnectionDeskLocked() {
       <div>
         <p class="eyebrow">GetFranchise Connection Desk <span class="badge warn">BETA</span></p>
         <h1>Good research deserves a warmer handoff.</h1>
-        <p class="hero-copy">The Connection Desk is included with Advanced and Premium beta access. It gives serious buyers a managed path to a seller or brand team—and, when available, an opt-in owner-operator perspective.</p>
-        <a class="primary-button" href="#/pricing">See Advanced access options</a>
+        <p class="hero-copy">The Connection Desk can be requested with a founding service review. It gives serious buyers a managed path to a seller or brand team—and, when available, an opt-in owner-operator perspective.</p>
+        <a class="primary-button" href="#/pricing">See founding service options</a>
       </div>
       <aside class="connection-principles">
-        <strong>What Advanced unlocks</strong>
+        <strong>What a founding service can support</strong>
         <span>Guided introduction requests, seller and owner-operator context, and an intentional first step beyond public directory research.</span>
       </aside>
     </section>
     <section class="connection-boundary connection-locked-boundary">
       <h2>Beta access boundary</h2>
-      <p>Advanced and Premium access is reviewed manually during beta. Introductions are not guaranteed and do not replace independent due diligence, disclosure review, or professional advice.</p>
+      <p>Founding-service requests are reviewed manually. Introductions are not guaranteed and do not replace independent due diligence, disclosure review, or professional advice.</p>
     </section>
   `;
   app.focus({ preventScroll: true });
@@ -1707,7 +1707,7 @@ function renderProfile(id) {
         <div class="profile-actions">
           ${canUseConnectionDesk
             ? `<a class="primary-button" href="#/connections?brand=${encodeURIComponent(brand.id)}&path=both">Ask GetFranchise to connect <span aria-label="beta">(Beta)</span></a>`
-            : `<a class="primary-button" href="#/pricing">Request Connection Desk access <span aria-label="advanced required">(Advanced)</span></a>`}
+            : `<a class="primary-button" href="#/pricing">Request Connection Desk review</a>`}
           <button class="primary-button shortlist-toggle" data-id="${brand.id}">${state.shortlist.has(brand.id) ? "Remove from shortlist" : "Add to shortlist"}</button>
           <a class="secondary-button" href="#/report-error?brand=${encodeURIComponent(brand.id)}">Report an error</a>
         </div>
@@ -1744,10 +1744,10 @@ function renderProfile(id) {
           <div class="connection-profile-copy">
             <p class="eyebrow">Connection Desk <span class="badge warn">ADVANCED BETA</span></p>
             <h2>Ready to move from research to a real conversation?</h2>
-            <p>Advanced and Premium members can request a managed seller, brand, or opt-in owner-operator introduction for this profile.</p>
+            <p>Buyers with a reviewed founding-service request can ask for a managed seller, brand, or opt-in owner-operator introduction for this profile.</p>
           </div>
           <div class="connection-profile-actions"><a class="primary-button" href="#/pricing">Request Connection Desk access</a></div>
-          <p class="connection-profile-note">Advanced and Premium access is reviewed manually during beta. Introductions are not guaranteed.</p>
+          <p class="connection-profile-note">Connection requests are reviewed manually during beta. Introductions are not guaranteed.</p>
         `}
       </section>
 
@@ -1768,7 +1768,7 @@ function renderProfile(id) {
         <div class="quick-read-list">
           ${quickReadItem("Money clarity", `${brand.verifiedCoreFeeFields}/5 core fee fields verified`)}
           ${quickReadItem("Source depth", `${brand.sourceCount} total sources, ${brand.officialCount} official`)}
-          ${quickReadItem("Connection Desk", canUseConnectionDesk ? "GetFranchise-managed introduction" : "Advanced and Premium")}
+          ${quickReadItem("Connection Desk", canUseConnectionDesk ? "GetFranchise-managed introduction" : "Available by review")}
           ${quickReadItem("Buyer posture", brand.posture)}
           ${quickReadItem("Ready validation", `${readyValidation.passedCount}/${readyValidation.total} checks passed`)}
         </div>
@@ -1873,7 +1873,7 @@ function renderProfile(id) {
       </div>
       ` : `
       <div class="profile-card profile-verdict deep-analysis-preview">
-        <div class="feature-lock"><span aria-hidden="true">⌁</span><div><strong>Advanced deep analysis</strong><p>Compare operational requirements, validation gaps, performance context, market risk, and buyer notes side-by-side with Advanced.</p><a class="table-action" href="#/pricing">Unlock Advanced · $10/mo</a></div></div>
+        <div class="feature-lock"><span aria-hidden="true">⌁</span><div><strong>Founding-service deep analysis</strong><p>Compare operational requirements, validation gaps, performance context, market risk, and buyer notes side-by-side with a reviewed founding service.</p><a class="table-action" href="#/pricing">Request a founding review</a></div></div>
       </div>
       `}
 
@@ -2258,7 +2258,7 @@ function renderMatchResults() {
   const rows = candidates.map((brand) => ({ brand, result: questionnaireMatch(brand) }))
     .sort((a, b) => b.result.score - a.result.score || gradeRank(b.brand.evidenceGrade) - gradeRank(a.brand.evidenceGrade) || b.brand.sourceCount - a.brand.sourceCount || a.brand.name.localeCompare(b.brand.name))
     .slice(0, 10);
-  const upgrade = state.plan === "basic" ? "You’ve found a focused starting point. Upgrade to Advanced to answer five more questions about capital, experience, growth, risk, and timing." : state.plan === "advanced" ? "Unlock Premium for the complete suitability profile, including operating style, territory, evidence, and decision-priority questions." : "Your complete suitability profile is applied to these results.";
+  const upgrade = state.plan === "basic" ? "You’ve found a focused starting point. Request a Founding Screening when you want a human-reviewed brief on a serious contender." : state.plan === "advanced" ? "Request the Diligence Pack when you want a structured comparison across a short list." : "Your complete suitability profile is applied to these results.";
   return `<section class="match-results"><h2>Your ranked starting point</h2><p class="note">${escapeHtml(upgrade)}</p>${rows.length ? rows.map(({ brand, result }) => `<article class="match-result"><div><strong>${escapeHtml(brand.name)}</strong><span>${escapeHtml(labelize(brand.category))}</span></div><b>${result.score}/100 match</b><p>${escapeHtml(matchExplanation(result))}</p><a class="table-action" href="#/franchises/${brand.id}">Profile</a></article>`).join("") : `<p class="note">No current public profiles match the categories you selected.</p>`}</section>`;
 }
 
@@ -2869,7 +2869,9 @@ function isPublicCandidate(brand) {
 }
 
 function isBetaDirectoryProfile(brand) {
-  return BETA_PUBLISHED_IDS.has(brand.id) || isPublicCandidate(brand) || brand.sourceCount > 0;
+  // A source alone is not publication-ready. The beta directory only shows
+  // readiness-gated, factory-reviewed, or explicitly founder-approved records.
+  return BETA_PUBLISHED_IDS.has(brand.id) || isPublicCandidate(brand);
 }
 
 function isFactoryPublished(brand) {
