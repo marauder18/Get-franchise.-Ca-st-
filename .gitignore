@@ -21,6 +21,10 @@ Factory/workspace/logs/*
 !Factory/workspace/logs/.gitkeep
 Factory/workspace/agent_aid/*
 !Factory/workspace/agent_aid/.gitkeep
+Factory/workspace/ai_research/*
+!Factory/workspace/ai_research/.gitkeep
+Factory/workspace/entrepreneur_context/*
+!Factory/workspace/entrepreneur_context/.gitkeep
 .agents/
 __pycache__/
 *.pyc
@@ -35,3 +39,8 @@ output/*
 output/franchises/*
 !output/franchises/GETFRANCHISE_BRAND_DATA_*.json
 site/
+outreach/drafts/
+outreach/runs/
+outreach/research_packets/
+outreach/extractions/
+outreach/tests/.tmp/

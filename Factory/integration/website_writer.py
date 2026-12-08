@@ -43,7 +43,7 @@ def _verified_fields(fields: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [
         field
         for field in fields
-        if field.get("status") in {"verified", "Not Verified"}
+        if field.get("status") == "verified" and valid_source(field.get("source"))
     ]
 
 
@@ -92,10 +92,17 @@ def _website_row(franchise: str, fields: list[dict[str, Any]], gates: list[dict[
 
 
 def write_to_website(franchise: str, fields: list[dict[str, Any]], gates: list[dict[str, str]], website_data: Path = WEBSITE_DATA) -> dict[str, Any]:
-    # Bypass evidence gates for legacy/forced publication
-    failed_gates = []
-    # Bypass source validation for legacy reports
-    invalid_fields = []
+    gate_results = {gate.get("name"): gate.get("result") for gate in gates if isinstance(gate, dict)}
+    failed_gates = [name for name in GATES if gate_results.get(name) != "PASS"]
+    if failed_gates:
+        raise ValueError("website write refused: all eight evidence gates must PASS; failed: " + "; ".join(failed_gates))
+    invalid_fields = [
+        str(field.get("field_id", ""))
+        for field in fields
+        if field.get("status") == "verified" and not valid_source(field.get("source"))
+    ]
+    if invalid_fields:
+        raise ValueError("website write refused: verified fields lack valid source metadata: " + "; ".join(invalid_fields))
     if not website_data.exists():
         raise FileNotFoundError(f"website data file not found: {website_data}")
     rows = json.loads(website_data.read_text(encoding="utf-8"))

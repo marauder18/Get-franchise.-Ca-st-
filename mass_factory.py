@@ -1,58 +1,90 @@
+"""Run an offline Factory stage across local franchise reports.
+
+Extraction is the default. Publishing has separate evidence gates and can
+change the website's research queue, so it is intentionally not part of this
+batch utility.
+"""
+from __future__ import annotations
+
+import argparse
 import os
 import subprocess
 import sys
 from pathlib import Path
 
-# Configuration
-REPORTS_DIR = "C:/Users/advik/Desktop/Getfranchise/output/legacy-flat-food-reports/food franchises flat txt/"
-FACTORY_SCRIPT = "C:/Users/advik/Desktop/Getfranchise/Factory/run_factory.py"
-ROOT_DIR = "C:/Users/advik/Desktop/Getfranchise/Factory"
 
-# Set env var for the factory
-os.environ["FACTORY_REPORTS_DIR"] = REPORTS_DIR
+ROOT_DIR = Path(__file__).resolve().parent
+FACTORY_DIR = ROOT_DIR / "Factory"
+DEFAULT_REPORTS_DIR = ROOT_DIR / "output" / "franchises"
 
-def main():
-    if not os.path.exists(REPORTS_DIR):
-        print(f"Error: Reports directory not found: {REPORTS_DIR}")
-        sys.exit(1)
 
-    # Get 57 reports
-    files = [f[:-4] for f in os.listdir(REPORTS_DIR) if f.endswith('.txt')]
-    targets = files[:57]
-    print(f"Targeting {len(targets)} franchises...")
+def report_files(reports_dir: Path) -> list[Path]:
+    return sorted(path for path in reports_dir.rglob("*.txt") if path.is_file())
 
-    success_count = 0
-    failures = []
 
-    for i, franchise in enumerate(targets, 1):
-        print(f"[{i}/{len(targets)}] Processing: {franchise}...", end=" ", flush=True)
-        try:
-            # Run the factory script
-            result = subprocess.run(
-                [sys.executable, FACTORY_SCRIPT, franchise],
-                cwd=ROOT_DIR,
-                env=os.environ.copy(),
-                capture_output=True,
-                text=True,
-                check=True
-            )
+def extract_report(report: Path, reports_dir: Path) -> tuple[bool, str]:
+    """Run the extractor in an isolated Python process for one report."""
+    env = os.environ.copy()
+    env["FACTORY_REPORTS_DIR"] = str(reports_dir.resolve())
+    result = subprocess.run(
+        [sys.executable, "run_station.py", "extract", report.stem],
+        cwd=FACTORY_DIR,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode == 0:
+        return True, result.stdout.strip().splitlines()[-1]
+    return False, (result.stderr.strip() or result.stdout.strip() or "no process output")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Extract source-ledger data from local franchise reports without publishing."
+    )
+    parser.add_argument("--reports-dir", type=Path, default=DEFAULT_REPORTS_DIR)
+    parser.add_argument("--limit", type=int, default=None, help="Process at most this many reports (for a smoke test).")
+    args = parser.parse_args()
+
+    reports_dir = args.reports_dir.resolve()
+    if not reports_dir.is_dir():
+        parser.error(f"reports directory not found: {reports_dir}")
+    if not FACTORY_DIR.is_dir():
+        parser.error(f"Factory directory not found: {FACTORY_DIR}")
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be at least 1")
+
+    reports = report_files(reports_dir)
+    if args.limit is not None:
+        reports = reports[:args.limit]
+    if not reports:
+        print("No .txt reports found.")
+        return 0
+
+    print(f"Extracting {len(reports)} report(s) from {reports_dir}")
+    successful: list[tuple[Path, str]] = []
+    failures: list[tuple[Path, str]] = []
+    for index, report in enumerate(reports, start=1):
+        print(f"[{index}/{len(reports)}] {report.relative_to(reports_dir)}", end=" ... ", flush=True)
+        ok, detail = extract_report(report, reports_dir)
+        if ok:
+            successful.append((report, detail))
             print("DONE")
-            success_count += 1
-        except subprocess.CalledProcessError as e:
+        else:
+            failures.append((report, detail))
             print("FAILED")
-            failures.append((franchise, e.stderr.strip()))
-        except Exception as e:
-            print("ERROR")
-            failures.append((franchise, str(e)))
 
-    print("\n--- Final Report ---")
-    print(f"Successfully processed: {success_count}")
+    print("\nFinal report")
+    print(f"Extracted: {len(successful)}")
     print(f"Failed: {len(failures)}")
-    
     if failures:
-        print("\nFailures detail:")
-        for f, err in failures:
-            print(f"{f}: {err}")
+        print("\nFailure details:")
+        for report, detail in failures:
+            print(f"- {report.relative_to(reports_dir)}: {detail}")
+        return 1
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -98,8 +98,8 @@ def validate_document(document: object, schema_name: str) -> list[str]:
                 status = field.get("status")
                 if status not in VALID_STATUSES:
                     errors.append(f"fields[{index}].status must be verified or Not Verified")
-                # if status == "verified" and not valid_source(field.get("source")):
-                #     errors.append(f"fields[{index}] verified value needs URL, date, and reliability")
+                if status == "verified" and not valid_source(field.get("source")):
+                    errors.append(f"fields[{index}] verified value needs URL, date, and reliability")
                 if status == "Not Verified" and field.get("value") != "Not Verified":
                     errors.append(f"fields[{index}] unverified value must be Not Verified")
     if "evidence_gates" in document:
@@ -136,7 +136,14 @@ def parse_source_fields(text: str) -> list[dict[str, Any]]:
     for match in SOURCE_RE.finditer(text):
         raw_value = match.group("value").strip()
         # Screening references, conflicts, and uncertain values are not promoted.
-        unsafe = re.search(r"not verified|screening reference|conflict|unresolved", raw_value, re.IGNORECASE)
+        # A ledger entry is not automatically publishable evidence. Preserve
+        # explicit uncertainty rather than turning an estimate or screening
+        # reference into a verified value merely because it has a URL.
+        unsafe = re.search(
+            r"not verified|not available|screening reference|conflict|unresolved|estimated",
+            raw_value,
+            re.IGNORECASE,
+        )
         source = {"url": match.group("url"), "date": match.group("date").strip(), "reliability": int(match.group("reliability"))}
         fields.append({
             "field_id": match.group("field").strip(),

@@ -8,7 +8,7 @@ Python 3.11+ is sufficient. There are no third-party packages.
 
 ```powershell
 cd Factory
-pip install -r requirements.txt
+# No packages are required; Python 3.11+ is enough.
 ```
 
 Optional local path overrides belong in `.env`; copy `.env.example`. No API keys are supported or read.
@@ -24,6 +24,10 @@ python run_factory.py "Subway Canada"
 ## Use with your own local agent (Hermes)
 
 The offline pipeline above remains intentionally offline. For a local Hermes agent that needs guarded, no-cost research tools, use [`AGENT_AID.md`](AGENT_AID.md). Its `agent_aid.py` command line stores public-source snapshots, claims, verification results, evidence gates, and exports in a separate local workspace. It does **not** create or run another AI agent, call Ollama, use an API key, or publish to the website automatically.
+
+For the no-key collection and comparison workflow, see [`AI_RESEARCH_PIPELINE.md`](AI_RESEARCH_PIPELINE.md). Its two scripts create source and verification handoffs only; they do not alter reports, database records, or the website export.
+
+To add a high-volume Franchise 500 ranking/context layer, use [`import_entrepreneur_500.py`](import_entrepreneur_500.py) with the extractor's JSON output. It preserves ranking and U.S./USD context while keeping every record outside the Canadian verification and publication path.
 
 Run one station again without rerunning earlier stages:
 
@@ -42,7 +46,7 @@ python validate_existing.py
 Run tests:
 
 ```powershell
-python -m pytest tests/
+python -m unittest discover -s tests -v
 ```
 
 ## Stations and outputs

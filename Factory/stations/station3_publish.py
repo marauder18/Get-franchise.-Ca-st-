@@ -15,13 +15,14 @@ def publish(clean_path: Path, published_dir: Path = PUBLISHED_DIR, log_dir: Path
     read_contract("publish_prompt.txt")
     clean = read_json(clean_path)
     require_valid(clean, "franchise_clean.schema.json")
+    failed_gates = [gate["name"] for gate in clean["evidence_gates"] if gate["result"] != "PASS"]
+    if failed_gates:
+        raise ValueError("publish refused: all eight evidence gates must PASS; failed: " + "; ".join(failed_gates))
     for field in clean["fields"]:
         if field["status"] not in {"verified", "Not Verified"}:
             raise ValueError(f"publish refused: unsupported status for {field['field_id']}")
-        if field["status"] == "verified":
-            pass # Bypass source validation for legacy reports
-    # Bypass evidence gates for legacy/forced publication
-    failed_gates = []
+        if field["status"] == "verified" and not valid_source(field.get("source")):
+            raise ValueError(f"publish refused: verified field lacks valid source metadata: {field['field_id']}")
     tiers = split_fields(clean["fields"], clean["evidence_gates"], clean["deletions"])
     document = {
         "schema_version": "1.0",
