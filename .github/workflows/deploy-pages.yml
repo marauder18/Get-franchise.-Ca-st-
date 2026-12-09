@@ -8,6 +8,7 @@ on:
       - "GetfranchiseAi/app.js"
       - "GetfranchiseAi/styles.css"
       - "GetfranchiseAi/Logo of Getfranchise.jpg"
+      - "GetfranchiseAi/assets/images/**"
       - "output/franchises/GETFRANCHISE_BRAND_DATA_*.json"
       - "scripts/build-site.mjs"
       - ".github/workflows/deploy-pages.yml"

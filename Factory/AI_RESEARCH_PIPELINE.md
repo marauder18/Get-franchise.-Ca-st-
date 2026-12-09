@@ -142,6 +142,23 @@ output is `workspace/free_research/` and is never eligible for direct website
 publication. A passage still requires source classification and the normal S3+
 evidence process before it can be called Canadian-verified.
 
+## 4. Work the next readiness-gate batch
+
+Create a research-only queue of the 55 profiles closest to the public readiness
+gate. The queue ranks one-gap records first, lists the exact missing gate(s),
+and never promotes a profile or classifies a source:
+
+```powershell
+cd Factory
+python build_ready_gate_queue.py `
+  --limit 55 `
+  --csv .\workspace\ready_gate_queue\next-55.csv
+```
+
+For each row, archive permitted sources, have a named reviewer classify them,
+then run the existing collection, comparison, formatting, and audit stages.
+Only the existing readiness validator may change a record to public-ready.
+
 ## Franchise 500 quantity layer
 
 If you run the documented Entrepreneur Franchise 500 extractor, import its JSON output with:
